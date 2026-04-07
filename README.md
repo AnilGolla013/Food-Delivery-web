@@ -1,130 +1,80 @@
-# TOMATO - Food Ordering Website
+(# Food Delivery — Monorepo)
 
-This repository hosts the source code for TOMATO, a dynamic food ordering website built with the MERN Stack. It offers a user-friendly platform for seamless online food ordering.
+Lightweight food delivery app (frontend, admin, backend) — demo/learning project.
 
-## Demo
+## Project overview
 
-- User Panel: [https://food-delivery-frontend-s2l9.onrender.com/](https://food-delivery-frontend-s2l9.onrender.com/)
-- Admin Panel: [https://food-delivery-admin-wrme.onrender.com/](https://food-delivery-admin-wrme.onrender.com/)
+- **frontend/**: customer-facing React app (Vite).
+- **admin/**: admin dashboard (Vite).
+- **backend/**: Express API with MongoDB, authentication, food, cart, and orders.
 
-## Features
+## Key features
 
-- User Panel
-- Admin Panel
-- JWT Authentication
-- Password Hashing with Bcrypt
-- Stripe Payment Integration
-- Login/Signup
-- Logout
-- Add to Cart
-- Place Order
-- Order Management
-- Products Management
-- Filter Food Products
-- Login/Signup
-- Authenticated APIs
-- REST APIs
-- Role-Based Identification
-- Beautiful Alerts
+- Browse food items, add to cart, place orders
+- Admin panel to add/manage foods and view orders
+- Image uploads for food items
+- JWT-based authentication for users and admins
 
-## Screenshots
+## Prerequisites
 
-![Hero](https://i.ibb.co/59cwY75/food-hero.png)
-- Hero Section
+- Node.js 18+ and npm
+- MongoDB (local or hosted)
 
-![Products](https://i.ibb.co/JnNQPyQ/food-products.png)
-- Products Section
+## Quick start
 
-![Cart](https://i.ibb.co/t2LrQ8p/food-cart.png)
-- Cart Page
+1. Clone repository
 
-![Login](https://i.ibb.co/s6PgwkZ/food-login.png)
-- Login Popup
-
-## Run Locally
-
-Clone the project
+2. Backend
 
 ```bash
-    git clone https://github.com/Mshandev/Food-Delivery
+cd backend
+npm install
+# run dev server (uses nodemon)
+npm run server
 ```
-Go to the project directory
+
+The backend reads the MongoDB connection string from `MONGO_URL`.
+
+3. Frontend (customer)
 
 ```bash
-    cd Food-Delivery
+cd frontend
+npm install
+npm run dev
 ```
-Install dependencies (frontend)
+
+4. Admin panel
 
 ```bash
-    cd frontend
-    npm install
-```
-Install dependencies (admin)
-
-```bash
-    cd admin
-    npm install
-```
-Install dependencies (backend)
-
-```bash
-    cd backend
-    npm install
-```
-Setup Environment Vaiables
-
-```Make .env file in "backend" folder and store environment Variables
-  JWT_SECRET=YOUR_SECRET_TEXT
-  SALT=YOUR_SALT_VALUE
-  MONGO_URL=YOUR_DATABASE_URL
-  STRIPE_SECRET_KEY=YOUR_KEY
- ```
-
-Setup the Frontend and Backend URL
-   - App.jsx in Admin folder
-      const url = YOUR_BACKEND_URL
-     
-  - StoreContext.js in Frontend folder
-      const url = YOUR_BACKEND_URL
-
-  - orderController in Backend folder
-      const frontend_url = YOUR_FRONTEND_URL 
-
-Start the Backend server
-
-```bash
-    nodemon server.js
+cd admin
+npm install
+npm run dev
 ```
 
-Start the Frontend server
+## Environment variables
 
-```bash
-    npm start
-```
+Create a `.env` in `backend/` with at least:
 
-Start the Backend server
+- `MONGO_URL` — MongoDB connection string
+- `PORT` — optional, defaults in code
+- `JWT_SECRET` — secret for signing tokens
 
-```bash
-    npm start
-```
-## Tech Stack
-* [React](https://reactjs.org/)
-* [Node.js](https://nodejs.org/en)
-* [Express.js](https://expressjs.com/)
-* [Mongodb](https://www.mongodb.com/)
-* [Stripe](https://stripe.com/)
-* [JWT-Authentication](https://jwt.io/introduction)
-* [Multer](https://www.npmjs.com/package/multer)
+## Scripts (summary)
 
-## Deployment
+- `backend`: `npm run server` (nodemon server.js)
+- `frontend`: `npm run dev` (Vite)
+- `admin`: `npm run dev` (Vite)
 
-The application is deployed on Render.
+## Repository structure
+
+- `backend/` — API, models, controllers, routes
+- `frontend/` — customer React app
+- `admin/` — admin React app
 
 ## Contributing
 
-Contributions are always welcome!
-Just raise an issue, and we will discuss it.
+PRs and issues welcome. For code changes, follow the existing style and run the appropriate `npm install` and `npm run dev` in the workspace you change.
 
-## Feedback
+## License
 
-If you have any feedback, please reach out to me [here](https://www.linkedin.com/in/muhammad-shan-full-stack-developer/)
+This project is provided as-is for learning/demo purposes.
